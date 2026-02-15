@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#1565C0"/>
+  <rect x="28" y="28" width="136" height="136" rx="24" fill="white" opacity="0.15"/>
+  <text x="96" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">GUIA</text>
+  <text x="96" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="white">ATB</text>
+  <line x1="56" y1="88" x2="136" y2="88" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <circle cx="50" cy="148" r="8" fill="#7B1FA2"/>
+  <circle cx="96" cy="148" r="8" fill="#C62828"/>
+  <circle cx="142" cy="148" r="8" fill="#2E7D32"/>
+</svg>

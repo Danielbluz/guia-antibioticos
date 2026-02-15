@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Guia rápido de antibióticos para bactérias Gram-positivas e Gram-negativas. Consulta offline.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <title>Guia de Antibióticos</title>
+  <style>
+    :root {
+      --primary: #1565C0;
+      --primary-dark: #0D47A1;
+      --gram-pos: #7B1FA2;
+      --gram-pos-light: #F3E5F5;
+      --gram-neg: #C62828;
+      --gram-neg-light: #FFEBEE;
+      --posologia: #2E7D32;
+      --posologia-light: #E8F5E9;
+      --surface: #ffffff;
+      --background: #f5f5f5;
+      --text: #212121;
+      --text-secondary: #616161;
+      --text-light: #9E9E9E;
+      --divider: #E0E0E0;
+      --shadow: 0 2px 8px rgba(0,0,0,0.12);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.16);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --nav-height: 64px;
+      --header-height: 56px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .header-actions { display: flex; gap: 8px; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .icon-btn:active { background: rgba(255,255,255,0.3); }
+
+    /* ===== SEARCH OVERLAY ===== */
+    #searchOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      z-index: 200;
+      transform: translateY(-100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    #searchOverlay.active { transform: translateY(0); }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      gap: 8px;
+      border-bottom: 1px solid var(--divider);
+      background: var(--surface);
+    }
+
+    .search-header input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      padding: 12px 8px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .search-back {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    #searchResults {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .search-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .search-result-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .search-result-item:active { background: #f0f0f0; }
+
+    .search-result-item .sr-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .sr-label.gram-pos { color: var(--gram-pos); }
+    .sr-label.gram-neg { color: var(--gram-neg); }
+    .sr-label.posologia { color: var(--posologia); }
+
+    .search-result-item .sr-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .search-result-item .sr-context {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      padding-top: var(--header-height);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom));
+      min-height: 100vh;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TOPOGRAPHY CHIPS ===== */
+    .chips-container {
+      padding: 12px 16px 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .chips-container::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1.5px solid var(--divider);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-right: 8px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .chip:active { transform: scale(0.96); }
+
+    .gram-pos-section .chip.active {
+      background: var(--gram-pos);
+      color: white;
+      border-color: var(--gram-pos);
+    }
+    .gram-neg-section .chip.active {
+      background: var(--gram-neg);
+      color: white;
+      border-color: var(--gram-neg);
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-title {
+      padding: 16px 16px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-light);
+    }
+
+    /* ===== BACTERIA CARDS ===== */
+    .cards-container {
+      padding: 4px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bacteria-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .bacteria-card .card-header {
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: white;
+    }
+
+    .gram-pos-section .card-header { background: var(--gram-pos); }
+    .gram-neg-section .card-header { background: var(--gram-neg); }
+
+    .bacteria-card .card-body {
+      padding: 12px 16px;
+    }
+
+    .atb-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .atb-item:last-child { border-bottom: none; }
+
+    .atb-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .gram-pos-section .atb-bullet { background: var(--gram-pos); }
+    .gram-neg-section .atb-bullet { background: var(--gram-neg); }
+
+    .atb-name {
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .atb-linkable {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .atb-linkable:active { opacity: 0.7; }
+
+    /* ===== POSOLOGIA ===== */
+    .posologia-search {
+      padding: 12px 16px;
+      position: sticky;
+      top: var(--header-height);
+      background: var(--background);
+      z-index: 10;
+    }
+
+    .posologia-search input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border: 1.5px solid var(--divider);
+      border-radius: 24px;
+      font-size: 15px;
+      outline: none;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .posologia-search input:focus { border-color: var(--posologia); }
+
+    .posologia-search .search-icon-inline {
+      position: absolute;
+      left: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .posologia-cards {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pos-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-left: 4px solid var(--posologia);
+    }
+
+    .pos-card .pos-header {
+      padding: 12px 16px;
+      background: var(--posologia-light);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--posologia);
+      letter-spacing: 0.3px;
+    }
+
+    .pos-card .pos-body {
+      padding: 12px 16px;
+    }
+
+    .pos-field {
+      margin-bottom: 10px;
+    }
+    .pos-field:last-child { margin-bottom: 0; }
+
+    .pos-field-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+
+    .pos-field-value {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .pos-card.hidden { display: none; }
+
+    /* ===== POSOLOGY MODAL ===== */
+    #posModal {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      z-index: 150;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+      max-height: 70vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #posModal.active { transform: translateY(0); }
+
+    .modal-handle {
+      width: 36px;
+      height: 4px;
+      background: var(--divider);
+      border-radius: 2px;
+      margin: 10px auto;
+    }
+
+    .modal-content {
+      padding: 0 20px 24px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--posologia);
+      margin-bottom: 16px;
+    }
+
+    .modal-field {
+      margin-bottom: 14px;
+    }
+
+    .modal-field-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .modal-field-value {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    #modalBackdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #modalBackdrop.active { opacity: 1; pointer-events: auto; }
+
+    /* ===== BOTTOM NAVIGATION ===== */
+    nav#bottomNav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: var(--surface);
+      display: flex;
+      box-shadow: 0 -1px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: color 0.2s;
+      padding: 8px 0;
+      position: relative;
+    }
+    .nav-btn:active { background: #f5f5f5; }
+
+    .nav-btn .nav-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      transition: all 0.2s;
+    }
+
+    .nav-btn .nav-label {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-btn[data-tab="gramPos"] .nav-icon { border: 2px solid currentColor; }
+    .nav-btn[data-tab="gramNeg"] .nav-icon { border: 2px solid currentColor; }
+    .nav-btn[data-tab="posologia"] .nav-icon { font-size: 18px; }
+
+    .nav-btn.active[data-tab="gramPos"] { color: var(--gram-pos); }
+    .nav-btn.active[data-tab="gramNeg"] { color: var(--gram-neg); }
+    .nav-btn.active[data-tab="posologia"] { color: var(--posologia); }
+
+    .nav-btn.active .nav-icon {
+      transform: scale(1.1);
+    }
+
+    /* ===== INSTALL BANNER ===== */
+    #installBanner {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 8px);
+      left: 12px;
+      right: 12px;
+      background: var(--primary-dark);
+      color: white;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      align-items: center;
+      gap: 12px;
+      animation: slideUp 0.3s ease;
+    }
+    #installBanner.show { display: flex; }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #installBanner .install-text {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    #installBanner button {
+      padding: 8px 20px;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #installBanner button:active { background: rgba(255,255,255,0.2); }
+
+    #installBanner .install-close {
+      padding: 4px;
+      border: none;
+      background: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ===== INFO PAGE ===== */
+    .info-content {
+      padding: 20px 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .info-content h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .info-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .info-content .version {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 768px) {
+      .cards-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      main { max-width: 900px; margin: 0 auto; }
+    }
+
+    /* ===== NO RESULTS ===== */
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+    }
+    .no-results .nr-icon { font-size: 40px; margin-bottom: 12px; }
+    .no-results .nr-text { font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Guia de Antibioticos</h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnSearch" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="btnInfo" aria-label="Informacoes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="searchOverlay">
+    <div class="search-header">
+      <button class="search-back" id="searchClose" aria-label="Fechar busca">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <input type="text" id="searchInput" placeholder="Buscar antibiotico..." autocomplete="off" autocapitalize="off">
+    </div>
+    <div id="searchResults">
+      <div class="search-empty">Digite o nome de um antibiotico para buscar</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- GRAM POSITIVAS -->
+    <section id="gramPos" class="tab-content gram-pos-section active">
+      <div class="chips-container" id="chipsGramPos"></div>
+      <div class="section-title" id="titleGramPos">Selecione a topografia</div>
+      <div class="cards-container" id="cardsGramPos"></div>
+    </section>
+
+    <!-- GRAM NEGATIVAS -->
+    <section id="gramNeg" class="tab-content gram-neg-section">
+      <div class="chips-container" id="chipsGramNeg"></div>
+      <div class="section-title" id="titleGramNeg">Selecione a topografia</div>
+      <div class="cards-container" id="cardsGramNeg"></div>
+    </section>
+
+    <!-- POSOLOGIA -->
+    <section id="posologia" class="tab-content">
+      <div class="posologia-search">
+        <span class="search-icon-inline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="posSearchInput" placeholder="Filtrar antibioticos..." autocomplete="off" autocapitalize="off">
+      </div>
+      <div class="posologia-cards" id="posologiaCards"></div>
+    </section>
+
+    <!-- INFO -->
+    <section id="info" class="tab-content">
+      <div class="info-content">
+        <h2>Sobre este Guia</h2>
+        <p>Guia rapido de antibioticos para consulta a beira-leito. Referencia de escolha antimicrobiana por topografia de infeccao e perfil de resistencia bacteriana.</p>
+        <p><strong>Gram-positivas:</strong> VRE, Enterococo MS, MARSA, S. aureus MS</p>
+        <p><strong>Gram-negativas:</strong> KPC, NDM, ESBL, Pseudomonas, Acinetobacter</p>
+        <p><strong>Posologia:</strong> Doses, sinergismos e observacoes dos principais antimicrobianos.</p>
+        <p>Este aplicativo funciona <strong>100% offline</strong> apos a primeira visita. Adicione a tela inicial do seu celular para acesso rapido.</p>
+        <div class="version">v1.0 &middot; Fevereiro 2026</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- POSOLOGY MODAL -->
+  <div id="modalBackdrop"></div>
+  <div id="posModal">
+    <div class="modal-handle"></div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="bottomNav">
+    <button class="nav-btn active" data-tab="gramPos">
+      <span class="nav-icon">G+</span>
+      <span class="nav-label">Gram +</span>
+    </button>
+    <button class="nav-btn" data-tab="gramNeg">
+      <span class="nav-icon">G-</span>
+      <span class="nav-label">Gram -</span>
+    </button>
+    <button class="nav-btn" data-tab="posologia">
+      <span class="nav-icon">Rx</span>
+      <span class="nav-label">Posologia</span>
+    </button>
+  </nav>
+
+  <!-- INSTALL BANNER -->
+  <div id="installBanner">
+    <span class="install-text">Instalar no celular para acesso offline</span>
+    <button id="installBtn">Instalar</button>
+    <button class="install-close" id="installClose">&times;</button>
+  </div>
+
+  <script>
+    // =============================================
+    // DATA
+    // =============================================
+
+    const TOPOGRAFIAS = [
+      "Pulmonar", "Urinario", "Corrente Sanguinea", "Coracao",
+      "SNC", "Pele e Partes Moles", "Osso", "Cavidade Peritoneal"
+    ];
+
+    const BACTERIAS_POS = ["VRE", "Enterococo MS", "MARSA", "S. aureus MS"];
+    const BACTERIAS_NEG = ["KPC", "NDM", "ESBL", "Pseudomonas", "Acinetobacter"];
+
+    const GRAM_POS = {
+      "Pulmonar": {
+        "VRE": ["Linezolida", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V (Ceftarolina)", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      },
+      "Urinario": {
+        "VRE": ["Daptomicina", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas I, III, IV", "Carbapanemicos", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      },
+      "Corrente Sanguinea": {
+        "VRE": ["Daptomicina", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      },
+      "Coracao": {
+        "VRE": ["Daptomicina", "Linezolida"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Rifampicina"]
+      },
+      "SNC": {
+        "VRE": ["Linezolida", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina"],
+        "S. aureus MS": ["Penicilina", "Cefalosporinas III, IV", "Carbapanemicos", "Rifampicina"]
+      },
+      "Pele e Partes Moles": {
+        "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      },
+      "Osso": {
+        "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Oxacilina", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      },
+      "Cavidade Peritoneal": {
+        "VRE": ["Tigeciclina", "Linezolida", "Daptomicina"],
+        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+      }
+    };
+
+    const GRAM_NEG = {
+      "Pulmonar": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Aminoglicosideos", "Tigeciclina"]
+      },
+      "Urinario": {
+        "KPC": ["Polimixinas (E)", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+        "NDM": ["Polimixinas (E)", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      },
+      "Corrente Sanguinea": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      },
+      "Coracao": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      },
+      "SNC": {
+        "KPC": ["Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideos"],
+        "NDM": ["Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
+        "ESBL": ["Penicilinas semi-sinteticas", "Carbapanemicos"],
+        "Pseudomonas": ["Ceftazidima/Avibactam + Aztreonam"],
+        "Acinetobacter": ["Tigeciclina"]
+      },
+      "Pele e Partes Moles": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      },
+      "Osso": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      },
+      "Cavidade Peritoneal": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
+        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
+      }
+    };
+
+    const POSOLOGIA = [
+      {
+        nome: "Ceftarolina",
+        dose: "600 mg a cada 12 horas",
+        sinergismo: "Vancomicina e Daptomicina",
+        obs: "Resistencia natural: VRE"
+      },
+      {
+        nome: "Teicoplanina",
+        dose: "12 mg/kg/dose (400 mg IV a cada 12h) x 3 doses, depois 12 mg/kg/dia (400 mg EV ou IM 1x/dia)",
+        sinergismo: null,
+        obs: "Usar em alergia a vancomicina. Nao usar em meningite."
+      },
+      {
+        nome: "Vancomicina",
+        dose: "Ataque: 25-30 mg/kg, seguida de 15-20 mg/kg/dose a cada 8 ou 12 horas",
+        sinergismo: null,
+        obs: null
+      },
+      {
+        nome: "Linezolida",
+        dose: "600 mg VO ou EV 12/12h",
+        sinergismo: null,
+        obs: "Apos 2 semanas de uso pode ocorrer supressao da medula ossea (trombocitopenia, anemia e neutropenia)."
+      },
+      {
+        nome: "Daptomicina",
+        dose: "4 a 6 mg/kg a cada 24h",
+        sinergismo: null,
+        obs: "Miopatia: dosagem semanal de CPK. Descontinuar se valores > 10x ou sintomas de miopatia com CPK > 1000."
+      },
+      {
+        nome: "Tigeciclina",
+        dose: "Ataque: 100 mg, seguido de 50 mg a cada 12h (infusao de 30 min)",
+        sinergismo: null,
+        obs: "Sem cobertura para Proteus e Pseudomonas."
+      },
+      {
+        nome: "Polimixina B",
+        dose: "Ataque: 25.000 UI/kg (2,5 mg/kg), seguido de 15.000-25.000 UI/kg/dia divididos 12/12h",
+        sinergismo: "Aminoglicosideo, Tigeciclina",
+        obs: null
+      },
+      {
+        nome: "Ceftazidima/Avibactam",
+        dose: "2,5 g (1 frasco) a cada 8 horas",
+        sinergismo: null,
+        obs: null
+      },
+      {
+        nome: "Aztreonam",
+        dose: "1-2 g a cada 6-12h",
+        sinergismo: null,
+        obs: null
+      }
+    ];
+
+    // Map for cross-referencing: normalized name → posology index
+    const POS_MAP = {};
+    POSOLOGIA.forEach((p, i) => {
+      POS_MAP[p.nome.toLowerCase()] = i;
+    });
+    // Add aliases
+    POS_MAP["vanco"] = POS_MAP["vancomicina"];
+    POS_MAP["teico"] = POS_MAP["teicoplanina"];
+    POS_MAP["polimixinas"] = POS_MAP["polimixina b"];
+    POS_MAP["polimixinas (e)"] = POS_MAP["polimixina b"];
+
+    // =============================================
+    // STATE
+    // =============================================
+    let currentTab = 'gramPos';
+    let selectedTopo = { gramPos: 0, gramNeg: 0 };
+
+    // =============================================
+    // DOM REFERENCES
+    // =============================================
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    // =============================================
+    // RENDERING
+    // =============================================
+
+    function renderChips(containerId, section) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = TOPOGRAFIAS.map((t, i) =>
+        `<button class="chip ${i === selectedTopo[section] ? 'active' : ''}" data-index="${i}" data-section="${section}">${t}</button>`
+      ).join('');
+
+      container.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const idx = parseInt(chip.dataset.index);
+          const sec = chip.dataset.section;
+          selectedTopo[sec] = idx;
+          renderChips(containerId, sec);
+          renderCards(sec);
+          // Scroll chip into view
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
+    }
+
+    function findPosIndex(atbName) {
+      const lower = atbName.toLowerCase();
+      // Direct match
+      if (POS_MAP[lower] !== undefined) return POS_MAP[lower];
+      // Partial match
+      for (const key in POS_MAP) {
+        if (lower.includes(key) || key.includes(lower)) return POS_MAP[key];
+      }
+      // Check if the name starts with a known antibiotic
+      for (const p of POSOLOGIA) {
+        if (lower.startsWith(p.nome.toLowerCase())) return POSOLOGIA.indexOf(p);
+      }
+      return -1;
+    }
+
+    function renderAtbItem(name, section) {
+      const posIdx = findPosIndex(name);
+      const isLinkable = posIdx >= 0;
+      const cls = isLinkable ? 'atb-name atb-linkable' : 'atb-name';
+      const onclick = isLinkable ? `onclick="showPosModal(${posIdx})"` : '';
+      return `<div class="atb-item">
+        <span class="atb-bullet"></span>
+        <span class="${cls}" ${onclick}>${name}</span>
+      </div>`;
+    }
+
+    function renderCards(section) {
+      const isPos = section === 'gramPos';
+      const data = isPos ? GRAM_POS : GRAM_NEG;
+      const bacterias = isPos ? BACTERIAS_POS : BACTERIAS_NEG;
+      const topo = TOPOGRAFIAS[selectedTopo[section]];
+      const containerId = isPos ? 'cardsGramPos' : 'cardsGramNeg';
+      const titleId = isPos ? 'titleGramPos' : 'titleGramNeg';
+
+      document.getElementById(titleId).textContent = topo;
+
+      const topoData = data[topo];
+      if (!topoData) {
+        document.getElementById(containerId).innerHTML = '<div class="no-results"><div class="nr-icon">📋</div><div class="nr-text">Sem dados para esta topografia</div></div>';
+        return;
+      }
+
+      document.getElementById(containerId).innerHTML = bacterias.map(bac => {
+        const atbs = topoData[bac] || [];
+        return `<div class="bacteria-card">
+          <div class="card-header">${bac}</div>
+          <div class="card-body">
+            ${atbs.map(a => renderAtbItem(a, section)).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderPosologia() {
+      const container = document.getElementById('posologiaCards');
+      container.innerHTML = POSOLOGIA.map((p, i) => `
+        <div class="pos-card" data-index="${i}" data-name="${p.nome.toLowerCase()}">
+          <div class="pos-header">${p.nome}</div>
+          <div class="pos-body">
+            <div class="pos-field">
+              <div class="pos-field-label">Dose</div>
+              <div class="pos-field-value">${p.dose}</div>
+            </div>
+            ${p.sinergismo ? `<div class="pos-field">
+              <div class="pos-field-label">Sinergismo</div>
+              <div class="pos-field-value">${p.sinergismo}</div>
+            </div>` : ''}
+            ${p.obs ? `<div class="pos-field">
+              <div class="pos-field-label">Observacoes</div>
+              <div class="pos-field-value">${p.obs}</div>
+            </div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =============================================
+    // POSOLOGY MODAL
+    // =============================================
+
+    window.showPosModal = function(index) {
+      const p = POSOLOGIA[index];
+      if (!p) return;
+
+      $('#modalContent').innerHTML = `
+        <div class="modal-title">${p.nome}</div>
+        <div class="modal-field">
+          <div class="modal-field-label">Dose</div>
+          <div class="modal-field-value">${p.dose}</div>
+        </div>
+        ${p.sinergismo ? `<div class="modal-field">
+          <div class="modal-field-label">Sinergismo</div>
+          <div class="modal-field-value">${p.sinergismo}</div>
+        </div>` : ''}
+        ${p.obs ? `<div class="modal-field">
+          <div class="modal-field-label">Observacoes</div>
+          <div class="modal-field-value">${p.obs}</div>
+        </div>` : ''}
+      `;
+
+      $('#posModal').classList.add('active');
+      $('#modalBackdrop').classList.add('active');
+    };
+
+    function closePosModal() {
+      $('#posModal').classList.remove('active');
+      $('#modalBackdrop').classList.remove('active');
+    }
+
+    $('#modalBackdrop').addEventListener('click', closePosModal);
+
+    // Swipe down to close modal
+    let modalTouchStartY = 0;
+    $('#posModal').addEventListener('touchstart', (e) => {
+      modalTouchStartY = e.touches[0].clientY;
+    });
+    $('#posModal').addEventListener('touchmove', (e) => {
+      const diff = e.touches[0].clientY - modalTouchStartY;
+      if (diff > 60) closePosModal();
+    });
+
+    // =============================================
+    // TAB NAVIGATION
+    // =============================================
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      $$('.tab-content').forEach(t => t.classList.remove('active'));
+      $$('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      const tabEl = document.getElementById(tabId);
+      if (tabEl) tabEl.classList.add('active');
+
+      const navBtn = $(`.nav-btn[data-tab="${tabId}"]`);
+      if (navBtn) navBtn.classList.add('active');
+
+      // Update header color based on tab
+      const header = $('header');
+      if (tabId === 'gramPos') header.style.background = 'var(--gram-pos)';
+      else if (tabId === 'gramNeg') header.style.background = 'var(--gram-neg)';
+      else if (tabId === 'posologia') header.style.background = 'var(--posologia)';
+      else header.style.background = 'var(--primary)';
+    }
+
+    $$('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('#btnInfo').addEventListener('click', () => {
+      if (currentTab === 'info') {
+        switchTab('gramPos');
+      } else {
+        switchTab('info');
+      }
+    });
+
+    // =============================================
+    // GLOBAL SEARCH
+    // =============================================
+
+    function openSearch() {
+      $('#searchOverlay').classList.add('active');
+      $('#searchInput').value = '';
+      $('#searchInput').focus();
+      $('#searchResults').innerHTML = '<div class="search-empty">Digite o nome de um antibiotico para buscar</div>';
+    }
+
+    function closeSearch() {
+      $('#searchOverlay').classList.remove('active');
+      $('#searchInput').blur();
+    }
+
+    $('#btnSearch').addEventListener('click', openSearch);
+    $('#searchClose').addEventListener('click', closeSearch);
+
+    $('#searchInput').addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (query.length < 2) {
+        $('#searchResults').innerHTML = '<div class="search-empty">Digite pelo menos 2 caracteres</div>';
+        return;
+      }
+
+      const results = [];
+
+      // Search in Gram+
+      for (const topo of TOPOGRAFIAS) {
+        const data = GRAM_POS[topo];
+        if (!data) continue;
+        for (const bac of BACTERIAS_POS) {
+          const atbs = data[bac] || [];
+          for (const atb of atbs) {
+            if (atb.toLowerCase().includes(query)) {
+              results.push({
+                label: 'Gram +',
+                labelClass: 'gram-pos',
+                title: atb,
+                context: `${topo} — ${bac}`,
+                action: () => {
+                  closeSearch();
+                  switchTab('gramPos');
+                  selectedTopo.gramPos = TOPOGRAFIAS.indexOf(topo);
+                  renderChips('chipsGramPos', 'gramPos');
+                  renderCards('gramPos');
+                }
+              });
+            }
+          }
+        }
+      }
+
+      // Search in Gram-
+      for (const topo of TOPOGRAFIAS) {
+        const data = GRAM_NEG[topo];
+        if (!data) continue;
+        for (const bac of BACTERIAS_NEG) {
+          const atbs = data[bac] || [];
+          for (const atb of atbs) {
+            if (atb.toLowerCase().includes(query)) {
+              results.push({
+                label: 'Gram -',
+                labelClass: 'gram-neg',
+                title: atb,
+                context: `${topo} — ${bac}`,
+                action: () => {
+                  closeSearch();
+                  switchTab('gramNeg');
+                  selectedTopo.gramNeg = TOPOGRAFIAS.indexOf(topo);
+                  renderChips('chipsGramNeg', 'gramNeg');
+                  renderCards('gramNeg');
+                }
+              });
+            }
+          }
+        }
+      }
+
+      // Search in Posologia
+      for (const p of POSOLOGIA) {
+        if (p.nome.toLowerCase().includes(query) ||
+            (p.dose && p.dose.toLowerCase().includes(query)) ||
+            (p.obs && p.obs.toLowerCase().includes(query))) {
+          results.push({
+            label: 'Posologia',
+            labelClass: 'posologia',
+            title: p.nome,
+            context: p.dose.substring(0, 60) + (p.dose.length > 60 ? '...' : ''),
+            action: () => {
+              closeSearch();
+              switchTab('posologia');
+              // Scroll to card
+              setTimeout(() => {
+                const card = $(`.pos-card[data-name="${p.nome.toLowerCase()}"]`);
+                if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 100);
+            }
+          });
+        }
+      }
+
+      // Deduplicate by title+context
+      const seen = new Set();
+      const unique = results.filter(r => {
+        const key = r.title + r.context + r.labelClass;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      if (unique.length === 0) {
+        $('#searchResults').innerHTML = '<div class="search-empty">Nenhum resultado encontrado</div>';
+        return;
+      }
+
+      $('#searchResults').innerHTML = unique.slice(0, 30).map((r, i) =>
+        `<div class="search-result-item" data-idx="${i}">
+          <div class="sr-label ${r.labelClass}">${r.label}</div>
+          <div class="sr-title">${r.title}</div>
+          <div class="sr-context">${r.context}</div>
+        </div>`
+      ).join('');
+
+      $$('.search-result-item').forEach((el, i) => {
+        el.addEventListener('click', () => unique[i].action());
+      });
+    });
+
+    // =============================================
+    // POSOLOGIA FILTER
+    // =============================================
+
+    $('#posSearchInput').addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      $$('.pos-card').forEach(card => {
+        const name = card.dataset.name;
+        const text = card.textContent.toLowerCase();
+        card.classList.toggle('hidden', query.length >= 2 && !text.includes(query));
+      });
+    });
+
+    // =============================================
+    // PWA INSTALL
+    // =============================================
+
+    let deferredPrompt;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      $('#installBanner').classList.add('show');
+    });
+
+    if ($('#installBtn')) {
+      $('#installBtn').addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        $('#installBanner').classList.remove('show');
+      });
+    }
+
+    if ($('#installClose')) {
+      $('#installClose').addEventListener('click', () => {
+        $('#installBanner').classList.remove('show');
+      });
+    }
+
+    // =============================================
+    // SERVICE WORKER
+    // =============================================
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    // =============================================
+    // INIT
+    // =============================================
+
+    function init() {
+      renderChips('chipsGramPos', 'gramPos');
+      renderChips('chipsGramNeg', 'gramNeg');
+      renderCards('gramPos');
+      renderCards('gramNeg');
+      renderPosologia();
+      switchTab('gramPos');
+    }
+
+    init();
+  </script>
+</body>
+</html>
