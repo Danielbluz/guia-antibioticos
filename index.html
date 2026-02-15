@@ -185,7 +185,7 @@
     /* ===== MAIN CONTENT ===== */
     main {
       padding-top: var(--header-height);
-      padding-bottom: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 120px);
       min-height: 100vh;
     }
 
@@ -309,8 +309,16 @@
       text-decoration-style: dotted;
       text-underline-offset: 2px;
       cursor: pointer;
+      display: inline-block;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border-radius: 4px;
+      transition: background 0.15s;
     }
-    .atb-linkable:active { opacity: 0.7; }
+    .atb-linkable:active {
+      background: rgba(21, 101, 192, 0.1);
+      opacity: 0.8;
+    }
 
     /* ===== POSOLOGIA ===== */
     .posologia-search {
@@ -387,7 +395,8 @@
     }
 
     .pos-field-value {
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.5;
     }
@@ -445,7 +454,8 @@
     }
 
     .modal-field-value {
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.5;
     }
@@ -528,12 +538,12 @@
     #installBanner {
       display: none;
       position: fixed;
-      bottom: calc(var(--nav-height) + var(--safe-bottom) + 8px);
-      left: 12px;
-      right: 12px;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+      left: 16px;
+      right: 16px;
       background: var(--primary-dark);
       color: white;
-      padding: 14px 16px;
+      padding: 16px 18px;
       border-radius: var(--radius);
       box-shadow: var(--shadow-lg);
       z-index: 90;
@@ -692,6 +702,10 @@
         <p><strong>Gram-negativas:</strong> KPC, NDM, ESBL, Pseudomonas, Acinetobacter</p>
         <p><strong>Posologia:</strong> Doses, sinergismos e observacoes dos principais antimicrobianos.</p>
         <p>Este aplicativo funciona <strong>100% offline</strong> apos a primeira visita. Adicione a tela inicial do seu celular para acesso rapido.</p>
+        <div style="margin-top:20px;padding:14px 16px;background:#FFF3E0;border-left:4px solid #E65100;border-radius:8px;font-size:13px;line-height:1.6;color:#424242;">
+          <strong style="color:#E65100;">Aviso importante</strong><br>
+          Este guia e um projeto pessoal com finalidade educativa, elaborado com base em fontes diversas da literatura medica. <strong>Nao deve ser utilizado como fonte unica para consulta ou tomada de decisoes clinicas.</strong> Sempre consulte protocolos institucionais, diretrizes atualizadas e a equipe multidisciplinar antes de prescrever antimicrobianos. O autor nao se responsabiliza pelo uso das informacoes aqui contidas.
+        </div>
         <div class="version">v1.0 &middot; Fevereiro 2026</div>
       </div>
     </section>
