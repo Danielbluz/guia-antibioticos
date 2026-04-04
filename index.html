@@ -534,6 +534,41 @@
       transform: scale(1.1);
     }
 
+    /* ===== UPDATE TOAST ===== */
+    #updateToast {
+      display: none;
+      position: fixed;
+      bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+      left: 16px;
+      right: 16px;
+      background: #1B5E20;
+      color: white;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 91;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 0.3s ease;
+    }
+    #updateToast.show { display: flex; }
+    #updateToast .toast-icon { font-size: 20px; flex-shrink: 0; }
+    #updateToast .toast-text { flex: 1; font-size: 13px; line-height: 1.4; }
+    #updateToast .toast-title { font-weight: 700; font-size: 14px; }
+    #updateToast .toast-close {
+      padding: 4px 6px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #updateToast .toast-close:active { background: rgba(255,255,255,0.3); }
+
     /* ===== INSTALL BANNER ===== */
     #installBanner {
       display: none;
@@ -706,7 +741,7 @@
           <strong style="color:#E65100;">Aviso importante</strong><br>
           Este guia e um projeto pessoal com finalidade educativa, elaborado com base em fontes diversas da literatura medica. <strong>Nao deve ser utilizado como fonte unica para consulta ou tomada de decisoes clinicas.</strong> Sempre consulte protocolos institucionais, diretrizes atualizadas e a equipe multidisciplinar antes de prescrever antimicrobianos. O autor nao se responsabiliza pelo uso das informacoes aqui contidas.
         </div>
-        <div class="version">v1.0 &middot; Fevereiro 2026</div>
+        <div class="version" id="appVersion"></div>
       </div>
     </section>
 
@@ -735,6 +770,16 @@
     </button>
   </nav>
 
+  <!-- UPDATE TOAST -->
+  <div id="updateToast">
+    <span class="toast-icon">&#10003;</span>
+    <div class="toast-text">
+      <div class="toast-title" id="toastTitle"></div>
+      <div id="toastSub"></div>
+    </div>
+    <button class="toast-close" id="toastClose">OK</button>
+  </div>
+
   <!-- INSTALL BANNER -->
   <div id="installBanner">
     <span class="install-text">Instalar no celular para acesso offline</span>
@@ -743,6 +788,12 @@
   </div>
 
   <script>
+    // =============================================
+    // VERSION
+    // =============================================
+    const APP_VERSION = 'v2';
+    const APP_DATE = '04/04/2026';
+
     // =============================================
     // DATA
     // =============================================
@@ -759,49 +810,49 @@
       "Pulmonar": {
         "VRE": ["Linezolida", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V (Ceftarolina)", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Urinario": {
         "VRE": ["Daptomicina", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas I, III, IV", "Carbapanemicos", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Corrente Sanguinea": {
         "VRE": ["Daptomicina", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Coracao": {
         "VRE": ["Daptomicina", "Linezolida"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina", "Rifampicina (quando ha protese valvar)"],
         "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Rifampicina"]
       },
       "SNC": {
         "VRE": ["Linezolida", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina"],
         "S. aureus MS": ["Penicilina", "Cefalosporinas III, IV", "Carbapanemicos", "Rifampicina"]
       },
       "Pele e Partes Moles": {
         "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Osso": {
         "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Oxacilina", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Cavidade Peritoneal": {
         "VRE": ["Tigeciclina", "Linezolida", "Daptomicina"],
         "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Cefalosporina V", "Vancomicina", "Teicoplanina"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
         "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       }
     };
@@ -811,8 +862,8 @@
         "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina"],
         "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
         "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
-        "Acinetobacter": ["Polimixinas + Aminoglicosideos", "Tigeciclina"]
+        "Pseudomonas": ["Polimixinas + Aminoglicosideos (Amicacina ou Gentamicina)", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Aminoglicosideos (Amicacina ou Gentamicina)", "Tigeciclina"]
       },
       "Urinario": {
         "KPC": ["Polimixinas (E)", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
@@ -868,7 +919,7 @@
     const POSOLOGIA = [
       {
         nome: "Ceftarolina",
-        dose: "600 mg a cada 12 horas",
+        dose: "600 mg EV a cada 12 horas",
         sinergismo: "Vancomicina e Daptomicina",
         obs: "Resistencia natural: VRE"
       },
@@ -892,19 +943,19 @@
       },
       {
         nome: "Daptomicina",
-        dose: "4 a 6 mg/kg a cada 24h",
+        dose: "4 a 6 mg/kg EV a cada 24h",
         sinergismo: null,
         obs: "Miopatia: dosagem semanal de CPK. Descontinuar se valores > 10x ou sintomas de miopatia com CPK > 1000."
       },
       {
         nome: "Tigeciclina",
-        dose: "Ataque: 100 mg, seguido de 50 mg a cada 12h (infusao de 30 min)",
+        dose: "Ataque: 100 mg EV, seguido de 50 mg EV a cada 12h (infusao de 30 min)",
         sinergismo: null,
         obs: "Sem cobertura para Proteus e Pseudomonas."
       },
       {
         nome: "Polimixina B",
-        dose: "Ataque: 25.000 UI/kg (2,5 mg/kg), seguido de 15.000-25.000 UI/kg/dia divididos 12/12h",
+        dose: "Ataque: 25.000 UI/kg (2,5 mg/kg) EV, seguido de 15.000-25.000 UI/kg/dia EV divididos 12/12h",
         sinergismo: "Aminoglicosideo, Tigeciclina",
         obs: null
       },
@@ -916,9 +967,15 @@
       },
       {
         nome: "Aztreonam",
-        dose: "1-2 g a cada 6-12h",
+        dose: "1-2 g EV a cada 6-12h",
         sinergismo: null,
         obs: null
+      },
+      {
+        nome: "Aminoglicosideos",
+        dose: "Amicacina: 15-20 mg/kg/dia EV (dose unica diaria). Gentamicina: 5-7 mg/kg/dia EV (dose unica diaria)",
+        sinergismo: null,
+        obs: "Devem ser usados como agente SINERGICO nas infeccoes por microrganismos multirresistentes (MR). Monitorar funcao renal e niveis sericos. Nefrotoxicidade e ototoxicidade sao dose-dependentes."
       }
     ];
 
@@ -932,6 +989,11 @@
     POS_MAP["teico"] = POS_MAP["teicoplanina"];
     POS_MAP["polimixinas"] = POS_MAP["polimixina b"];
     POS_MAP["polimixinas (e)"] = POS_MAP["polimixina b"];
+    POS_MAP["ceftarolina (cefalosporina v)"] = POS_MAP["ceftarolina"];
+    POS_MAP["aminoglicosideo"] = POS_MAP["aminoglicosideos"];
+    POS_MAP["amicacina"] = POS_MAP["aminoglicosideos"];
+    POS_MAP["gentamicina"] = POS_MAP["aminoglicosideos"];
+    POS_MAP["polimixinas + aminoglicosideos (amicacina ou gentamicina)"] = POS_MAP["aminoglicosideos"];
 
     // =============================================
     // STATE
@@ -1268,6 +1330,29 @@
     });
 
     // =============================================
+    // UPDATE TOAST
+    // =============================================
+    (function checkVersion() {
+      const STORAGE_KEY = 'guia-atb-seen-version';
+      const seen = localStorage.getItem(STORAGE_KEY);
+      if (seen !== APP_VERSION) {
+        const toast = $('#updateToast');
+        $('#toastTitle').textContent = 'Guia atualizado — ' + APP_VERSION;
+        $('#toastSub').textContent = 'Atualizado em ' + APP_DATE;
+        toast.classList.add('show');
+        $('#toastClose').addEventListener('click', () => {
+          toast.classList.remove('show');
+          localStorage.setItem(STORAGE_KEY, APP_VERSION);
+        });
+        // Auto-dismiss após 6s
+        setTimeout(() => {
+          toast.classList.remove('show');
+          localStorage.setItem(STORAGE_KEY, APP_VERSION);
+        }, 6000);
+      }
+    })();
+
+    // =============================================
     // PWA INSTALL
     // =============================================
 
@@ -1316,6 +1401,7 @@
       renderCards('gramNeg');
       renderPosologia();
       switchTab('gramPos');
+      $('#appVersion').textContent = APP_VERSION + ' \u00b7 ' + APP_DATE;
     }
 
     init();
