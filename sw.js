@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guia-atb-v2';
+const CACHE_NAME = 'guia-atb-v3';
 const ASSETS = [
   './',
   './index.html',
