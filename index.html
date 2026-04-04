@@ -693,10 +693,10 @@
       <button class="search-back" id="searchClose" aria-label="Fechar busca">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
-      <input type="text" id="searchInput" placeholder="Buscar antibiotico..." autocomplete="off" autocapitalize="off">
+      <input type="text" id="searchInput" placeholder="Buscar antibiótico..." autocomplete="off" autocapitalize="off">
     </div>
     <div id="searchResults">
-      <div class="search-empty">Digite o nome de um antibiotico para buscar</div>
+      <div class="search-empty">Digite o nome de um antibiótico para buscar</div>
     </div>
   </div>
 
@@ -723,7 +723,7 @@
         <span class="search-icon-inline">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input type="text" id="posSearchInput" placeholder="Filtrar antibioticos..." autocomplete="off" autocapitalize="off">
+        <input type="text" id="posSearchInput" placeholder="Filtrar antibióticos..." autocomplete="off" autocapitalize="off">
       </div>
       <div class="posologia-cards" id="posologiaCards"></div>
     </section>
@@ -732,14 +732,14 @@
     <section id="info" class="tab-content">
       <div class="info-content">
         <h2>Sobre este Guia</h2>
-        <p>Guia rapido de antibioticos para consulta a beira-leito. Referencia de escolha antimicrobiana por topografia de infeccao e perfil de resistencia bacteriana.</p>
+        <p>Guia rápido de antibióticos para consulta à beira-leito. Referência de escolha antimicrobiana por topografia de infecção e perfil de resistência bacteriana.</p>
         <p><strong>Gram-positivas:</strong> VRE, Enterococo MS, MARSA, S. aureus MS</p>
         <p><strong>Gram-negativas:</strong> KPC, NDM, ESBL, Pseudomonas, Acinetobacter</p>
-        <p><strong>Posologia:</strong> Doses, sinergismos e observacoes dos principais antimicrobianos.</p>
-        <p>Este aplicativo funciona <strong>100% offline</strong> apos a primeira visita. Adicione a tela inicial do seu celular para acesso rapido.</p>
+        <p><strong>Posologia:</strong> Doses, sinergismos e observações dos principais antimicrobianos.</p>
+        <p>Este aplicativo funciona <strong>100% offline</strong> após a primeira visita. Adicione a tela inicial do seu celular para acesso rápido.</p>
         <div style="margin-top:20px;padding:14px 16px;background:#FFF3E0;border-left:4px solid #E65100;border-radius:8px;font-size:13px;line-height:1.6;color:#424242;">
           <strong style="color:#E65100;">Aviso importante</strong><br>
-          Este guia e um projeto pessoal com finalidade educativa, elaborado com base em fontes diversas da literatura medica. <strong>Nao deve ser utilizado como fonte unica para consulta ou tomada de decisoes clinicas.</strong> Sempre consulte protocolos institucionais, diretrizes atualizadas e a equipe multidisciplinar antes de prescrever antimicrobianos. O autor nao se responsabiliza pelo uso das informacoes aqui contidas.
+          Este guia é um projeto pessoal com finalidade educativa, elaborado com base em fontes diversas da literatura médica. <strong>Não deve ser utilizado como fonte única para consulta ou tomada de decisões clínicas.</strong> Sempre consulte protocolos institucionais, diretrizes atualizadas e a equipe multidisciplinar antes de prescrever antimicrobianos. O autor não se responsabiliza pelo uso das informações aqui contidas.
         </div>
         <div class="version" id="appVersion"></div>
       </div>
@@ -799,7 +799,7 @@
     // =============================================
 
     const TOPOGRAFIAS = [
-      "Pulmonar", "Urinario", "Corrente Sanguinea", "Coracao",
+      "Pulmonar", "Urinário", "Corrente Sanguínea", "Coração",
       "SNC", "Pele e Partes Moles", "Osso", "Cavidade Peritoneal"
     ];
 
@@ -809,51 +809,51 @@
     const GRAM_POS = {
       "Pulmonar": {
         "VRE": ["Linezolida", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Penicilina", "Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapenêmicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
-      "Urinario": {
+      "Urinário": {
         "VRE": ["Daptomicina", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas I, III, IV", "Carbapanemicos", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Cefalosporinas I, III, IV", "Carbapenêmicos", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
-      "Corrente Sanguinea": {
+      "Corrente Sanguínea": {
         "VRE": ["Daptomicina", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapenêmicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
-      "Coracao": {
+      "Coração": {
         "VRE": ["Daptomicina", "Linezolida"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
-        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina", "Rifampicina (quando ha protese valvar)"],
-        "S. aureus MS": ["Penicilina", "Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Rifampicina"]
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
+        "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina", "Rifampicina (quando há prótese valvar)"],
+        "S. aureus MS": ["Penicilina", "Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Cefalosporinas III, IV", "Carbapenêmicos", "Clindamicina", "Rifampicina"]
       },
       "SNC": {
         "VRE": ["Linezolida", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina"],
-        "S. aureus MS": ["Penicilina", "Cefalosporinas III, IV", "Carbapanemicos", "Rifampicina"]
+        "S. aureus MS": ["Penicilina", "Cefalosporinas III, IV", "Carbapenêmicos", "Rifampicina"]
       },
       "Pele e Partes Moles": {
         "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapenêmicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Osso": {
         "VRE": ["Daptomicina", "Linezolida", "Tigeciclina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Oxacilina", "Cefalosporinas III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Oxacilina", "Cefalosporinas III, IV", "Carbapenêmicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       },
       "Cavidade Peritoneal": {
         "VRE": ["Tigeciclina", "Linezolida", "Daptomicina"],
-        "Enterococo MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase com aminoglicosideo"],
+        "Enterococo MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase com aminoglicosídeo"],
         "MARSA": ["Ceftarolina (Cefalosporina V)", "Vancomicina", "Teicoplanina"],
-        "S. aureus MS": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapanemicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
+        "S. aureus MS": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Oxacilina", "Cefalosporinas I, III, IV", "Carbapenêmicos", "Clindamicina", "Sulfametoxazol/Trimetoprim", "Rifampicina"]
       }
     };
 
@@ -861,57 +861,57 @@
       "Pulmonar": {
         "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina"],
         "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos (Amicacina ou Gentamicina)", "Ceftazidima/Avibactam"],
-        "Acinetobacter": ["Polimixinas + Aminoglicosideos (Amicacina ou Gentamicina)", "Tigeciclina"]
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos (Amicacina ou Gentamicina)", "Ceftazidima/Avibactam"],
+        "Acinetobacter": ["Polimixinas + Aminoglicosídeos (Amicacina ou Gentamicina)", "Tigeciclina"]
       },
-      "Urinario": {
-        "KPC": ["Polimixinas (E)", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+      "Urinário": {
+        "KPC": ["Polimixinas (E)", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosídeos"],
         "NDM": ["Polimixinas (E)", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       },
-      "Corrente Sanguinea": {
-        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+      "Corrente Sanguínea": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosídeos"],
         "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       },
-      "Coracao": {
-        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideos"],
+      "Coração": {
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosídeos"],
         "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       },
       "SNC": {
-        "KPC": ["Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideos"],
-        "NDM": ["Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
-        "ESBL": ["Penicilinas semi-sinteticas", "Carbapanemicos"],
+        "KPC": ["Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosídeos"],
+        "NDM": ["Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosídeos"],
+        "ESBL": ["Penicilinas semi-sintéticas", "Carbapenêmicos"],
         "Pseudomonas": ["Ceftazidima/Avibactam + Aztreonam"],
         "Acinetobacter": ["Tigeciclina"]
       },
       "Pele e Partes Moles": {
-        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideo"],
-        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosídeo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosídeos"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       },
       "Osso": {
-        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosideo"],
-        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina + Aminoglicosídeo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosídeos"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       },
       "Cavidade Peritoneal": {
-        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosideo"],
-        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosideos"],
-        "ESBL": ["Penicilinas semi-sinteticas + Inibidor de B-lactamase", "Carbapanemicos"],
-        "Pseudomonas": ["Polimixinas + Aminoglicosideos", "Ceftazidima/Avibactam"],
+        "KPC": ["Polimixinas", "Ceftazidima/Avibactam", "Tigeciclina", "Aminoglicosídeo"],
+        "NDM": ["Polimixinas", "Ceftazidima/Avibactam + Aztreonam", "Tigeciclina + Aminoglicosídeos"],
+        "ESBL": ["Penicilinas semi-sintéticas + Inibidor de B-lactamase", "Carbapenêmicos"],
+        "Pseudomonas": ["Polimixinas + Aminoglicosídeos", "Ceftazidima/Avibactam"],
         "Acinetobacter": ["Polimixinas + Amicacina", "Tigeciclina"]
       }
     };
@@ -921,13 +921,13 @@
         nome: "Ceftarolina",
         dose: "600 mg EV a cada 12 horas",
         sinergismo: "Vancomicina e Daptomicina",
-        obs: "Resistencia natural: VRE"
+        obs: "Resistência natural: VRE"
       },
       {
         nome: "Teicoplanina",
         dose: "12 mg/kg/dose (400 mg IV a cada 12h) x 3 doses, depois 12 mg/kg/dia (400 mg EV ou IM 1x/dia)",
         sinergismo: null,
-        obs: "Usar em alergia a vancomicina. Nao usar em meningite."
+        obs: "Usar em alergia a vancomicina. Não usar em meningite."
       },
       {
         nome: "Vancomicina",
@@ -939,7 +939,7 @@
         nome: "Linezolida",
         dose: "600 mg VO ou EV 12/12h",
         sinergismo: null,
-        obs: "Apos 2 semanas de uso pode ocorrer supressao da medula ossea (trombocitopenia, anemia e neutropenia)."
+        obs: "Após 2 semanas de uso pode ocorrer supressão da medula óssea (trombocitopenia, anemia e neutropenia)."
       },
       {
         nome: "Daptomicina",
@@ -956,7 +956,7 @@
       {
         nome: "Polimixina B",
         dose: "Ataque: 25.000 UI/kg (2,5 mg/kg) EV, seguido de 15.000-25.000 UI/kg/dia EV divididos 12/12h",
-        sinergismo: "Aminoglicosideo, Tigeciclina",
+        sinergismo: "Aminoglicosídeo, Tigeciclina",
         obs: null
       },
       {
@@ -972,10 +972,10 @@
         obs: null
       },
       {
-        nome: "Aminoglicosideos",
-        dose: "Amicacina: 15-20 mg/kg/dia EV (dose unica diaria). Gentamicina: 5-7 mg/kg/dia EV (dose unica diaria)",
+        nome: "Aminoglicosídeos",
+        dose: "Amicacina: 15-20 mg/kg/dia EV (dose única diária). Gentamicina: 5-7 mg/kg/dia EV (dose única diária)",
         sinergismo: null,
-        obs: "Devem ser usados como agente SINERGICO nas infeccoes por microrganismos multirresistentes (MR). Monitorar funcao renal e niveis sericos. Nefrotoxicidade e ototoxicidade sao dose-dependentes."
+        obs: "Devem ser usados como agente SINÉRGICO nas infecções por microrganismos multirresistentes (MR). Monitorar função renal e níveis séricos. Nefrotoxicidade e ototoxicidade são dose-dependentes."
       }
     ];
 
@@ -990,10 +990,10 @@
     POS_MAP["polimixinas"] = POS_MAP["polimixina b"];
     POS_MAP["polimixinas (e)"] = POS_MAP["polimixina b"];
     POS_MAP["ceftarolina (cefalosporina v)"] = POS_MAP["ceftarolina"];
-    POS_MAP["aminoglicosideo"] = POS_MAP["aminoglicosideos"];
-    POS_MAP["amicacina"] = POS_MAP["aminoglicosideos"];
-    POS_MAP["gentamicina"] = POS_MAP["aminoglicosideos"];
-    POS_MAP["polimixinas + aminoglicosideos (amicacina ou gentamicina)"] = POS_MAP["aminoglicosideos"];
+    POS_MAP["aminoglicosideo"] = POS_MAP["aminoglicosídeos"];
+    POS_MAP["amicacina"] = POS_MAP["aminoglicosídeos"];
+    POS_MAP["gentamicina"] = POS_MAP["aminoglicosídeos"];
+    POS_MAP["polimixinas + aminoglicosídeos (amicacina ou gentamicina)"] = POS_MAP["aminoglicosídeos"];
 
     // =============================================
     // STATE
@@ -1194,7 +1194,7 @@
       $('#searchOverlay').classList.add('active');
       $('#searchInput').value = '';
       $('#searchInput').focus();
-      $('#searchResults').innerHTML = '<div class="search-empty">Digite o nome de um antibiotico para buscar</div>';
+      $('#searchResults').innerHTML = '<div class="search-empty">Digite o nome de um antibiótico para buscar</div>';
     }
 
     function closeSearch() {
